@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>W3.CSS Template</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="w3-content" style="max-width:1400px">
+
+  <!-- Header -->
+  <header class="w3-container w3-center w3-padding-32"> 
+    <h1><b>MY BLOG</b></h1>
+    <p>Welcome to the blog of <span>unknown</span></p>
+  </header>
+
+  <!-- Grid -->
+  <div class="w3-row">
+
+    <!-- Blog entries -->
+    <div class="w3-col l8 s12">
+
+      {% for entry_html, entry_metadata in entry_list %}
+      <div class="w3-card-4 w3-margin carta">
+
+        {% if entry_metadata.image %}
+        <img src="{{ entry_metadata.image }}" alt="{{ entry_metadata.title }}" style="width:100%">
+        {% endif %}
+
+        <div class="w3-container">
+          <h3><b>{{ entry_metadata.title }}</b></h3>
+          <h5>
+            {% if entry_metadata.description %}{{ entry_metadata.description }}, {% endif %}
+            <span class="w3-opacity">{{ entry_metadata.date }}</span>
+          </h5>
+        </div>
+
+        <div class="w3-container post-body">
+          {{ entry_html|safe }}
+        </div>
+
+      </div>
+      <hr>
+      {% endfor %}
+
+    </div>
+    <!-- END BLOG ENTRIES -->
+
+    <!-- Introduction menu -->
+    <div class="w3-col l4">
+
+      <!-- About Card -->
+      <div class="w3-card w3-margin w3-margin-top carta">
+        <img src="/w3images/avatar_g.jpg" style="width:100%" alt="avatar">
+        <div class="w3-container">
+          <h4><b>My Name</b></h4>
+          <p>Just me, myself and I, exploring the universe of uknownment. I have a heart of love and a interest of lorem ipsum and mauris neque quam blog. I want to share my world with you.</p>
+        </div>
+      </div>
+      <hr>
+
+      <!-- Posts -->
+      <div class="w3-card w3-margin carta">
+        <div class="w3-container w3-padding">
+          <h4>Popular Posts</h4>
+        </div>
+        <ul class="w3-ul">
+          <li class="w3-padding-16">
+            <img src="/w3images/workshop.jpg" alt="Image" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">Lorem</span><br>
+            <span>Sed mattis nunc</span>
+          </li>
+          <li class="w3-padding-16">
+            <img src="/w3images/gondol.jpg" alt="Image" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">Ipsum</span><br>
+            <span>Praes tinci sed</span>
+          </li> 
+          <li class="w3-padding-16">
+            <img src="/w3images/skies.jpg" alt="Image" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">Dorum</span><br>
+            <span>Ultricies congue</span>
+          </li>   
+          <li class="w3-padding-16 w3-hide-medium w3-hide-small">
+            <img src="/w3images/rock.jpg" alt="Image" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">Mingsum</span><br>
+            <span>Lorem ipsum dipsum</span>
+          </li>  
+        </ul>
+      </div>
+      <hr> 
+
+      <!-- Labels / tags -->
+      <div class="w3-card w3-margin carta">
+        <div class="w3-container w3-padding">
+          <h4>Tags</h4>
+        </div>
+        <div class="w3-container">
+          <p>
+            <span>Travel</span>
+            <span>New York</span>
+            <span>London</span>
+            <span>IKEA</span>
+            <span>NORWAY</span>
+            <span>DIY</span>
+            <span>Ideas</span>
+            <span>Baby</span>
+            <span>Family</span>
+            <span>News</span>
+            <span>Clothing</span>
+            <span>Shopping</span>
+            <span>Sports</span>
+            <span>Games</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- END Introduction Menu -->
+  </div>
+  <!-- END GRID -->
+  <br>
+</div>
+<!-- END w3-content -->
+
+<!-- Footer -->
+<footer class="w3-container w3-padding-32 w3-margin-top">
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank" rel="noopener">w3.css</a></p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

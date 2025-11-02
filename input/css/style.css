@@ -1,0 +1,20 @@
+/* Color Schemes:
+    - https://coolors.co/
+    - https://paletton.com/
+*/
+
+body {
+    background-color: rgb(247, 218, 186)!important;
+}
+
+.carta {
+    background-color: rgb(255, 244, 217)!important;
+}
+
+h4 {
+    background-color: aquamarine;
+}
+
+hr {
+    background-color: black!important;
+}
